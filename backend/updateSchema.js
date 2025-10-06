@@ -12,10 +12,11 @@ const connection = mysql.createConnection({
 const schemaPath = path.join(__dirname, 'schema.sql');
 const schemaSql = fs.readFileSync(schemaPath, 'utf8');
 
+const dbName = process.env.NODE_ENV === 'test' ? 'luct_reporting_test' : 'luct_reporting';
 const sql = `
-DROP DATABASE IF EXISTS luct_reporting;
-CREATE DATABASE luct_reporting;
-USE luct_reporting;
+DROP DATABASE IF EXISTS ${dbName};
+CREATE DATABASE ${dbName};
+USE ${dbName};
 ${schemaSql}
 `;
 
